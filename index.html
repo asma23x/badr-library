@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة البدر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5eee4;
+    --card: #fffaf3;
+    --brown-dark: #4a3626;
+    --brown: #7a5a40;
+    --brown-soft: #a88863;
+    --line: #e2d4c0;
+    --text: #3d2e22;
+    --muted: #7d6b5c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+  }
+  header {
+    background: linear-gradient(135deg, var(--brown), var(--brown-dark));
+    color: #fbf6ee;
+    text-align: center;
+    padding: 56px 20px 80px;
+  }
+  header h1 { margin: 0; font-size: 2.8rem; font-weight: 700; }
+  header p { margin: 6px 0 0; font-size: 1.15rem; opacity: .9; }
+  main { max-width: 1040px; margin: 0 auto; padding: 0 20px 60px; }
+  .intro {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-top: -48px;
+    box-shadow: 0 6px 20px rgba(74, 54, 38, .08);
+  }
+  .intro p { margin: 0 0 12px; font-size: 1.08rem; }
+  .intro p:last-child { margin-bottom: 0; }
+  .credit { color: var(--muted); font-size: 1rem; }
+  .search { margin: 28px 0 0; }
+  .search input {
+    width: 100%;
+    padding: 14px 18px;
+    font: inherit;
+    font-size: 1.05rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--text);
+  }
+  .search input:focus { outline: 2px solid var(--brown-soft); border-color: transparent; }
+  nav.grades { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+  nav.grades a {
+    text-decoration: none;
+    color: var(--brown-dark);
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: .98rem;
+  }
+  nav.grades a:hover { background: var(--line); }
+  section.grade { margin-top: 44px; scroll-margin-top: 20px; }
+  section.grade h2 {
+    font-size: 1.6rem;
+    color: var(--brown-dark);
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--line);
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .book {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .book h3 { margin: 0; font-size: 1.12rem; color: var(--brown-dark); }
+  .book .author { margin: 0; color: var(--muted); font-size: .95rem; }
+  .book a {
+    margin-top: auto;
+    align-self: flex-start;
+    color: var(--brown);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid var(--brown-soft);
+  }
+  .empty {
+    background: var(--card);
+    border: 1px dashed var(--brown-soft);
+    border-radius: 14px;
+    padding: 22px;
+    color: var(--muted);
+    text-align: center;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .95rem;
+    padding: 24px 20px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 2.2rem; }
+    .intro { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>مكتبة البدر</h1>
+  <p>المكتبة الإلكترونية لمدرستنا</p>
+</header>
+
+<main>
+  <div class="intro">
+    <p>مرحباً بكم في مكتبة البدر، المكتبة الإلكترونية لمدرستنا. هنا تجدون قصص القراءة مرتبة حسب المراحل الدراسية، لتختاروا ما يناسب مرحلتكم وتقرؤوه متى شئتم.</p>
+    <p>تم إنشاء هذا الموقع من قبل أمينة المكتبة أسماء الجنفاوي، بناءً على معايير تحدي القراءة العربي للكتاب المقروء، تسهيلاً على طلبة التحدي لاستخدام المكتبة في أي مكان وزمان.</p>
+    <p class="credit">أعدّته: أمينة المكتبة أسماء الجنفاوي</p>
+  </div>
+
+  <div class="search">
+    <input type="search" id="q" placeholder="ابحث عن قصة أو مؤلف..." aria-label="بحث">
+  </div>
+
+  <nav class="grades" aria-label="المراحل الدراسية"></nav>
+
+  <div id="grades"></div>
+</main>
+
+<footer>مكتبة البدر · أمينة المكتبة أسماء الجنفاوي</footer>
+
+<script>
+  // القصص: أضيفوا كل قصة كسطر داخل القائمة بهذا الشكل:
+  // { title: "اسم القصة", author: "اسم المؤلف", grade: 1, file: "رابط الملف" }
+  // grade رقم الصف من 1 إلى 5، وحقل file اختياري.
+  const BOOKS = [
+  ];
+
+  const GRADES = [
+    { n: 1, name: "الصف الأول الابتدائي", short: "الأول" },
+    { n: 2, name: "الصف الثاني الابتدائي", short: "الثاني" },
+    { n: 3, name: "الصف الثالث الابتدائي", short: "الثالث" },
+    { n: 4, name: "الصف الرابع الابتدائي", short: "الرابع" },
+    { n: 5, name: "الصف الخامس الابتدائي", short: "الخامس" },
+  ];
+
+  const nav = document.querySelector("nav.grades");
+  const container = document.getElementById("grades");
+  const search = document.getElementById("q");
+
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+    ));
+  }
+
+  nav.innerHTML = GRADES.map(g =>
+    `<a href="#grade-${g.n}">${esc(g.short)}</a>`
+  ).join("");
+
+  function render() {
+    const q = search.value.trim();
+    container.innerHTML = GRADES.map(g => {
+      const all = BOOKS.filter(b => Number(b.grade) === g.n);
+      const items = all.filter(b =>
+        !q || `${b.title} ${b.author || ""}`.includes(q)
+      );
+
+      let body;
+      if (all.length === 0) {
+        body = `<div class="empty">ستُضاف قصص هذه المرحلة قريباً.</div>`;
+      } else if (items.length === 0) {
+        body = `<div class="empty">لا توجد نتائج مطابقة لبحثك في هذه المرحلة.</div>`;
+      } else {
+        body = `<div class="grid">` + items.map(b => `
+          <article class="book">
+            <h3>${esc(b.title)}</h3>
+            ${b.author ? `<p class="author">${esc(b.author)}</p>` : ""}
+            ${b.file ? `<a href="${esc(b.file)}" target="_blank" rel="noopener">فتح القصة</a>` : ""}
+          </article>`).join("") + `</div>`;
+      }
+
+      return `<section class="grade" id="grade-${g.n}">
+        <h2>${esc(g.name)}</h2>
+        ${body}
+      </section>`;
+    }).join("");
+  }
+
+  search.addEventListener("input", render);
+  render();
+</script>
+</body>
+</html>
